@@ -1,3 +1,4 @@
+import { LeetCodePreview } from "@/components/leetcode";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Points, Section, TextLink } from "@/components/ui";
 import {
@@ -70,6 +71,13 @@ export default function Page() {
         <Section id="project" title="Featured project">
           <h3 className="text-2xl font-semibold tracking-tight">{project.name}</h3>
           <p className="mt-1">{project.summary}</p>
+          <ul aria-label="Built with" className="mt-4 flex max-w-4xl flex-wrap gap-1.5">
+            {project.stack.map((item) => (
+              <li key={item} className="border border-accent/40 px-2.5 py-1 font-mono text-sm">
+                {item}
+              </li>
+            ))}
+          </ul>
           <dl className="mt-5 grid max-w-2xl grid-cols-3 gap-px border border-line bg-line">
             {project.highlights.map((item) => (
               <div key={item.label} className="flex flex-col-reverse justify-end bg-background p-3 sm:p-4">
@@ -126,6 +134,7 @@ export default function Page() {
               </div>
             ))}
           </dl>
+          <LeetCodePreview />
           <p className="mt-4">
             <TextLink href={problemSolving.href}>{problemSolving.platform} profile</TextLink>
           </p>

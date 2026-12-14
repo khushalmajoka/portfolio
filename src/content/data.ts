@@ -38,7 +38,7 @@ export const experience = {
         "Removed an overly rigid validation rule that rejected valid requests, after auditing 6 dependent microservices; resolved 100% of the blocked request failures.",
         "Built a centralized API request and response logging framework with Spring WebClient filters as a fallback to Apigee, with toggles, sensitive-header masking and trace-ID correlation.",
         "Delivered an item-deletion REST API end to end (design document, DB scripts, Apigee configuration) and validated rebate-pricing calculations across 3 modules.",
-        "Promoted within 2 years, one of 3 selected in the promotion cycle.",
+        "Promoted within 2 years.",
       ],
     },
   ],

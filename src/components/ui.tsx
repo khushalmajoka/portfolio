@@ -26,7 +26,17 @@ export function Points({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 list-disc space-y-2 pl-5 text-muted marker:text-line">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          {item.split("**").map((part, index) =>
+            index % 2 ? (
+              <strong key={index} className="font-semibold text-foreground">
+                {part}
+              </strong>
+            ) : (
+              part
+            ),
+          )}
+        </li>
       ))}
     </ul>
   );

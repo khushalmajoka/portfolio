@@ -2,7 +2,6 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Points, Section, TextLink } from "@/components/ui";
 import {
   certifications,
-  earlierExperience,
   education,
   experience,
   links,
@@ -48,37 +47,49 @@ export default function Page() {
 
       <main>
         <Section id="experience" title="Experience">
-          <p className="font-semibold">
-            {experience.company} <span className="font-normal text-muted">· {experience.location}</span>
-          </p>
-          <div className="xl:grid xl:grid-cols-2 xl:gap-12">
-          {experience.roles.map((role) => (
-            <article key={role.title} className="mt-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="font-medium">{role.title}</h3>
-                <p className="font-mono text-sm text-muted">{role.period}</p>
-              </div>
-              <Points items={role.points} />
-            </article>
-          ))}
-          </div>
-          <h3 className="mt-10 font-medium">Earlier</h3>
-          <ul className="mt-3 space-y-2">
-            {earlierExperience.map((job) => (
-              <li key={job.company} className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <p>
-                  {job.title} <span className="text-muted">· {job.company}</span>
-                </p>
+          <ol className="ml-1.5 border-l border-line">
+            {experience.map((job, index) => (
+              <li key={`${job.company}-${job.title}`} className="relative pb-10 pl-6 last:pb-0 sm:pl-8">
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-1.5 -left-[6.5px] size-3 rounded-full border-2 ${
+                    index === 0 ? "border-accent bg-accent" : "border-muted bg-background"
+                  }`}
+                />
                 <p className="font-mono text-sm text-muted">{job.period}</p>
+                <h3 className="mt-1 text-lg font-semibold">{job.title}</h3>
+                <p className="text-muted">
+                  {job.company} · {job.location}
+                </p>
+                <Points items={job.points} />
               </li>
             ))}
-          </ul>
+          </ol>
         </Section>
 
         <Section id="project" title="Featured project">
           <h3 className="text-2xl font-semibold tracking-tight">{project.name}</h3>
           <p className="mt-1">{project.summary}</p>
+          <dl className="mt-5 grid max-w-2xl grid-cols-3 gap-px border border-line bg-line">
+            {project.highlights.map((item) => (
+              <div key={item.label} className="flex flex-col-reverse justify-end bg-background p-3 sm:p-4">
+                <dt className="text-sm text-muted">{item.label}</dt>
+                <dd className="font-mono text-2xl font-semibold text-accent">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
           <Points items={project.points} />
+          <figure className="mt-6 max-w-4xl">
+            <img
+              src={project.image.src}
+              width={project.image.width}
+              height={project.image.height}
+              alt={project.image.alt}
+              loading="lazy"
+              className="h-auto w-full border border-line"
+            />
+            <figcaption className="mt-2 text-sm text-muted">{project.image.caption}</figcaption>
+          </figure>
           <p className="mt-4 flex flex-wrap gap-5">
             <TextLink href={project.live}>Live app</TextLink>
             <TextLink href={project.code}>Source code</TextLink>
@@ -140,22 +151,46 @@ export default function Page() {
         </Section>
 
         <Section id="education" title="Education">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <h3 className="font-medium">{education.degree}</h3>
-            <p className="font-mono text-sm text-muted">{education.period}</p>
-          </div>
-          <p className="mt-1 text-muted">{education.school}</p>
+          <ul className="space-y-6">
+            {education.map((item) => (
+              <li key={item.degree}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 className="font-medium">{item.degree}</h3>
+                  <p className="font-mono text-sm text-muted">{item.period}</p>
+                </div>
+                <p className="mt-1 text-muted">{item.school}</p>
+                {"details" in item &&
+                  item.details?.map((detail) => (
+                    <p key={detail} className="mt-1 text-sm text-muted">
+                      {detail}
+                    </p>
+                  ))}
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section id="certifications" title="Certifications">
-          <ul className="grid gap-3 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-5">
+          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {certifications.map((cert) => (
-              <li key={cert.name} className="flex items-baseline justify-between gap-4">
-                <div>
-                  {cert.href ? <TextLink href={cert.href}>{cert.name}</TextLink> : cert.name}
-                  <span className="block text-sm text-muted">{cert.issuer}</span>
+              <li key={cert.name} className="flex flex-col border border-line bg-background">
+                {cert.image && (
+                  <a href={cert.image} target="_blank" rel="noopener noreferrer" className="border-b border-line">
+                    <img
+                      src={cert.image}
+                      alt={`${cert.name} certificate`}
+                      loading="lazy"
+                      className="aspect-[3/2] w-full bg-white object-contain"
+                    />
+                  </a>
+                )}
+                <div className="flex grow items-baseline justify-between gap-4 p-4">
+                  <div>
+                    {cert.href ? <TextLink href={cert.href}>{cert.name}</TextLink> : cert.name}
+                    <span className="block text-sm text-muted">{cert.issuer}</span>
+                  </div>
+                  <span className="font-mono text-sm text-muted">{cert.year}</span>
                 </div>
-                <span className="font-mono text-sm text-muted">{cert.year}</span>
               </li>
             ))}
           </ul>

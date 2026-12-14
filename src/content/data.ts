@@ -18,47 +18,73 @@ export const links = [
   { label: "Email", href: `mailto:${site.email}` },
 ];
 
-export const experience = {
-  company: "Accenture",
-  location: "Gurugram",
-  roles: [
-    {
-      title: "Software Engineer",
-      period: "June 2026 – Present",
-      points: [
+// Newest first: the page draws these as one timeline.
+export const experience = [
+  {
+    title: "Software Engineer",
+    company: "Accenture",
+    location: "Gurugram",
+    period: "June 2026 – Present",
+    points: [
         "Remediated Veracode security vulnerabilities across 13 Java Spring Boot microservices, one PR per service; 12 of 13 cleared the post-remediation scan, unblocking the release.",
         "Built end-to-end export functionality across two Spring Boot services with RabbitMQ for asynchronous processing, document generation and download, and documented the APIs on Confluence.",
         "Prepared production and disaster recovery environments for a major release: PRs for API configurations and backing services, and the deployment checklist.",
       ],
-    },
-    {
-      title: "Associate Software Engineer",
-      period: "April 2024 – June 2026",
-      points: [
+  },
+  {
+    title: "Associate Software Engineer",
+    company: "Accenture",
+    location: "Gurugram",
+    period: "April 2024 – June 2026",
+    points: [
         "Removed an overly rigid validation rule that rejected valid requests, after auditing 6 dependent microservices; resolved 100% of the blocked request failures.",
         "Built a centralized API request and response logging framework with Spring WebClient filters as a fallback to Apigee, with toggles, sensitive-header masking and trace-ID correlation.",
         "Delivered an item-deletion REST API end to end (design document, DB scripts, Apigee configuration) and validated rebate-pricing calculations across 3 modules.",
         "Promoted within 2 years.",
       ],
-    },
-  ],
-};
-
-export const earlierExperience = [
-  { title: "Salesforce Trainee", company: "Codleo Consulting", period: "March 2023 – August 2023" },
-  { title: "Expert (part-time)", company: "Chegg", period: "January 2022 – January 2023" },
+  },
+  {
+    title: "Salesforce Trainee",
+    company: "Codleo Consulting",
+    location: "Delhi",
+    period: "March 2023 – August 2023",
+    points: [
+      "Customized Salesforce Sales Cloud with custom objects, reports and dashboards for client sales tracking.",
+      "Automated sales workflows for lead and opportunity management.",
+    ],
+  },
+  {
+    title: "Expert (part-time)",
+    company: "Chegg",
+    location: "Remote",
+    period: "January 2022 – January 2023",
+    points: ["Answered students' questions as a part-time subject expert."],
+  },
 ];
 
+// Text between **double asterisks** is highlighted on the page.
 export const project = {
   name: "OrderNest",
-  summary:
-    "Order management and tracking for small shops, used live by a small shop.",
-  live: "https://order-nest-theta.vercel.app/",
+  summary: "Order management and tracking for small shops, used live by a small shop.",
+  live: "https://myordernest.vercel.app/",
   code: "https://github.com/khushalmajoka/OrderNest",
+  image: {
+    src: "/ordernest-dashboard.jpg",
+    width: 1512,
+    height: 771,
+    alt: "OrderNest dashboard showing a demo shop with made-up orders",
+    caption: "Dashboard, running locally with made-up demo data.",
+  },
+  highlights: [
+    { value: "Live", label: "used by a small shop" },
+    { value: "75", label: "API endpoints" },
+    { value: "60", label: "concurrent orders tested" },
+  ],
   points: [
-    "Spring Boot (Java 21) REST API with Spring Security + JWT, admin and staff roles enforced server-side, MongoDB, React + Tailwind CSS, Docker, GitHub Actions and Testcontainers.",
-    "Dashboard and reports, a product catalog and customer records.",
-    "Bulk Excel import and export, PDF delivery slips and a public order-tracking page.",
+    "**Spring Boot (Java 21)** REST API with **Spring Security + JWT**; admin and staff roles **enforced on the server**.",
+    "**Order numbers stay unique** when many orders arrive at the same moment.",
+    "MongoDB, React + Tailwind CSS and Docker, with **Testcontainers** tests and **GitHub Actions** CI.",
+    "Dashboard and reports, **bulk Excel** import and export, **PDF** delivery slips and a public **order-tracking** page.",
   ],
 };
 
@@ -112,17 +138,25 @@ export const skills = [
   { group: "Tools", items: ["Apigee", "Splunk", "Veracode", "Maven", "Jira", "Confluence", "Postman", "IntelliJ IDEA", "VS Code"] },
 ];
 
-export const education = {
-  degree: "B.Tech in Computer Science and Engineering",
-  school: "University Institute of Engineering and Technology, MDU Rohtak",
-  period: "2019 – 2023",
-};
+export const education = [
+  {
+    degree: "B.Tech in Computer Science and Engineering",
+    school: "University Institute of Engineering and Technology, MDU Rohtak",
+    period: "2019 – 2023",
+  },
+  {
+    degree: "Secondary and Senior Secondary (Class X and XII)",
+    school: "Dyal Singh Public School, Panipat",
+    period: "2017 – 2019",
+    details: ["Class XII, Science (PCM), 2019: 82.8%", "Class X, 2017: 10 CGPA"],
+  },
+];
 
-export const certifications: { name: string; issuer: string; year: string; href?: string }[] = [
+export const certifications: { name: string; issuer: string; year: string; href?: string; image?: string }[] = [
   { name: "Claude Certified Developer - Foundation", issuer: "Anthropic", year: "2026", href: "https://lnkd.in/gqpFSHEs" },
-  { name: "Google Cloud Certified Partner Specialist - Gemini Enterprise Agent Development", issuer: "Google Cloud", year: "2026", href: "https://lnkd.in/g-YY5T2f" },
-  { name: "GCP Certified Cloud Digital Leader", issuer: "Google Cloud", year: "2025", href: "https://drive.google.com/file/d/1JKywiz-ZpVR09M9hQnWbiHoG-9Y_dpdQ/view" },
-  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", year: "2025" },
-  { name: "GitHub Copilot Certified", issuer: "GitHub", year: "2025" },
-  { name: "Salesforce Certified Associate", issuer: "Salesforce", year: "2023", href: "https://drive.google.com/file/d/1mtv0BtDNOS5rPlaJUXtnRbcTnlBuM6YX/view" },
+  { name: "Google Cloud Certified Partner Specialist - Gemini Enterprise Agent Development", issuer: "Google Cloud", year: "2026", href: "https://lnkd.in/g-YY5T2f", image: "/certificates/gemini-agent-development.jpg" },
+  { name: "GCP Certified Cloud Digital Leader", issuer: "Google Cloud", year: "2025", href: "https://drive.google.com/file/d/1JKywiz-ZpVR09M9hQnWbiHoG-9Y_dpdQ/view", image: "/certificates/cloud-digital-leader.jpg" },
+  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", year: "2025", image: "/certificates/azure-fundamentals.jpg" },
+  { name: "GitHub Copilot Certified", issuer: "GitHub", year: "2025", image: "/certificates/github-copilot.jpg" },
+  { name: "Salesforce Certified Associate", issuer: "Salesforce", year: "2023", href: "https://drive.google.com/file/d/1mtv0BtDNOS5rPlaJUXtnRbcTnlBuM6YX/view", image: "/certificates/salesforce-associate.jpg" },
 ];

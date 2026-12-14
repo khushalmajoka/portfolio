@@ -165,7 +165,7 @@ export const education = [
 export const certifications: { name: string; issuer: string; year: string; href?: string; image?: string }[] = [
   { name: "Claude Certified Developer - Foundation", issuer: "Anthropic", year: "2026", href: "https://lnkd.in/gqpFSHEs", image: "/certificates/claude-certified-developer.jpg" },
   { name: "Google Cloud Certified Partner Specialist - Gemini Enterprise Agent Development", issuer: "Google Cloud", year: "2026", href: "https://lnkd.in/g-YY5T2f", image: "/certificates/gemini-agent-development.jpg" },
-  { name: "Google Cloud Certified Partner Specialist - Gemini Deployment", issuer: "Google Cloud", year: "2026", href: "https://www.credly.com/badges/c039e164-abfa-49d3-808b-fdfabeaa930d" },
+  { name: "Google Cloud Certified Partner Specialist - Gemini Deployment", issuer: "Google Cloud", year: "2026", href: "https://www.credly.com/badges/c039e164-abfa-49d3-808b-fdfabeaa930d", image: "/certificates/gemini-deployment.jpg" },
   { name: "GCP Certified Cloud Digital Leader", issuer: "Google Cloud", year: "2025", href: "https://drive.google.com/file/d/1JKywiz-ZpVR09M9hQnWbiHoG-9Y_dpdQ/view", image: "/certificates/cloud-digital-leader.jpg" },
   { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", year: "2025", image: "/certificates/azure-fundamentals.jpg" },
   { name: "GitHub Copilot Certified", issuer: "GitHub", year: "2025", image: "/certificates/github-copilot.jpg" },

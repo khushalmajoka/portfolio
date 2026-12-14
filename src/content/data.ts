@@ -38,10 +38,16 @@ export const experience = {
         "Removed an overly rigid validation rule that rejected valid requests, after auditing 6 dependent microservices; resolved 100% of the blocked request failures.",
         "Built a centralized API request and response logging framework with Spring WebClient filters as a fallback to Apigee, with toggles, sensitive-header masking and trace-ID correlation.",
         "Delivered an item-deletion REST API end to end (design document, DB scripts, Apigee configuration) and validated rebate-pricing calculations across 3 modules.",
+        "Promoted within 2 years, one of 3 selected in the promotion cycle.",
       ],
     },
   ],
 };
+
+export const earlierExperience = [
+  { title: "Salesforce Trainee", company: "Codleo Consulting", period: "March 2023 – August 2023" },
+  { title: "Expert (part-time)", company: "Chegg", period: "January 2022 – January 2023" },
+];
 
 export const project = {
   name: "OrderNest",
@@ -60,18 +66,23 @@ export const openSource = [
   {
     name: "PennyWise AI",
     meta: "Kotlin · Android · 600+ stars",
-    description:
-      "Merged a fix for account type loss during balance rebuilds, consolidating 6 duplicated call sites into one helper with regression tests. Also reported loan-total bugs.",
-    links: [
-      {
-        label: "Merged PR #804",
-        href: "https://github.com/sarim2000/pennywiseai-tracker/pull/804",
-      },
-      {
-        label: "Issue #814",
-        href: "https://github.com/sarim2000/pennywiseai-tracker/issues/814",
-      },
+    points: [
+      "Fixed account type loss during balance rebuilds, consolidating 6 duplicated call sites into one helper with regression tests.",
+      "Fixed loan-linked transactions being counted in budget and AI spend totals, a bug I had reported.",
+      "Unified transaction filtering across 21 call sites into one shared rule.",
     ],
+    links: [
+      { label: "Merged PR #804", href: "https://github.com/sarim2000/pennywiseai-tracker/pull/804" },
+      { label: "Merged PR #815", href: "https://github.com/sarim2000/pennywiseai-tracker/pull/815" },
+      { label: "Merged PR #821", href: "https://github.com/sarim2000/pennywiseai-tracker/pull/821" },
+      { label: "Issue #814", href: "https://github.com/sarim2000/pennywiseai-tracker/issues/814" },
+    ],
+  },
+  {
+    name: "Quik SMS",
+    meta: "Kotlin · Android · 2.9k+ stars",
+    points: ["Fixed the group-message switch resetting while typing in a new conversation."],
+    links: [{ label: "Merged PR #842", href: "https://github.com/quik-sms/quik/pull/842" }],
   },
 ];
 

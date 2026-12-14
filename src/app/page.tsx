@@ -2,6 +2,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Points, Section, TextLink } from "@/components/ui";
 import {
   certifications,
+  earlierExperience,
   education,
   experience,
   links,
@@ -14,13 +15,13 @@ import {
 
 export default function Page() {
   return (
-    <div className="mx-auto min-h-dvh max-w-3xl overflow-x-clip border-line sm:border-x">
-      <header className="px-5 pt-10 pb-12 sm:px-8 sm:pt-16">
+    <div className="mx-auto w-full min-h-dvh max-w-[96rem] overflow-x-clip border-line sm:border-x">
+      <header className="px-5 pt-10 pb-12 sm:px-8 sm:pt-16 lg:px-12">
         <div className="flex items-start justify-between gap-4">
           <p className="font-mono text-sm text-muted">{site.location}</p>
           <ThemeToggle />
         </div>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{site.name}</h1>
+        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">{site.name}</h1>
         <p className="mt-2 text-xl font-medium">{site.role}</p>
         <p className="mt-4 max-w-xl text-muted">{site.intro}</p>
         <ul className="mt-7 flex flex-wrap gap-2">
@@ -50,6 +51,7 @@ export default function Page() {
           <p className="font-semibold">
             {experience.company} <span className="font-normal text-muted">· {experience.location}</span>
           </p>
+          <div className="xl:grid xl:grid-cols-2 xl:gap-12">
           {experience.roles.map((role) => (
             <article key={role.title} className="mt-6">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -59,6 +61,18 @@ export default function Page() {
               <Points items={role.points} />
             </article>
           ))}
+          </div>
+          <h3 className="mt-10 font-medium">Earlier</h3>
+          <ul className="mt-3 space-y-2">
+            {earlierExperience.map((job) => (
+              <li key={job.company} className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <p>
+                  {job.title} <span className="text-muted">· {job.company}</span>
+                </p>
+                <p className="font-mono text-sm text-muted">{job.period}</p>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section id="project" title="Featured project">
@@ -72,13 +86,14 @@ export default function Page() {
         </Section>
 
         <Section id="open-source" title="Open source">
+          <div className="space-y-10">
           {openSource.map((item) => (
             <article key={item.name}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="font-semibold">{item.name}</h3>
                 <p className="font-mono text-sm text-muted">{item.meta}</p>
               </div>
-              <p className="mt-2 text-muted">{item.description}</p>
+              <Points items={item.points} />
               <p className="mt-3 flex flex-wrap gap-5">
                 {item.links.map((link) => (
                   <TextLink key={link.href} href={link.href}>
@@ -88,6 +103,7 @@ export default function Page() {
               </p>
             </article>
           ))}
+          </div>
         </Section>
 
         <Section id="problem-solving" title="Problem solving">
@@ -105,7 +121,7 @@ export default function Page() {
         </Section>
 
         <Section id="skills" title="Skills">
-          <dl className="space-y-5">
+          <dl className="grid gap-5 xl:grid-cols-2 xl:gap-x-12">
             {skills.map((skill) => (
               <div key={skill.group} className="sm:grid sm:grid-cols-[9rem_1fr] sm:gap-4">
                 <dt className="font-medium">{skill.group}</dt>
@@ -132,7 +148,7 @@ export default function Page() {
         </Section>
 
         <Section id="certifications" title="Certifications">
-          <ul className="space-y-3">
+          <ul className="grid gap-3 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-5">
             {certifications.map((cert) => (
               <li key={cert.name} className="flex items-baseline justify-between gap-4">
                 <div>
@@ -146,7 +162,7 @@ export default function Page() {
         </Section>
       </main>
 
-      <footer className="ruled px-5 py-10 text-sm text-muted sm:px-8">
+      <footer className="ruled px-5 py-10 text-sm text-muted sm:px-8 lg:px-12">
         <p>
           Get in touch:{" "}
           <a href={`mailto:${site.email}`} className="text-accent underline underline-offset-4">

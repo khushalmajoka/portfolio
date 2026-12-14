@@ -10,7 +10,7 @@ All text and links are in [`src/content/data.ts`](src/content/data.ts). Change i
 |---|---|
 | Name, role, intro, email | `site` |
 | Buttons under the intro | `links` (the first one is highlighted) |
-| Jobs and bullet points | `experience` |
+| Jobs and bullet points | `experience`, `earlierExperience` |
 | OrderNest | `project` |
 | Open-source work | `openSource` |
 | LeetCode numbers | `problemSolving` |

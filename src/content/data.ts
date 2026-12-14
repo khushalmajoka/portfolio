@@ -69,7 +69,8 @@ export const project = {
   live: "https://myordernest.vercel.app/",
   code: "https://github.com/khushalmajoka/OrderNest",
   image: {
-    src: "/ordernest-dashboard.jpg",
+    srcLight: "/ordernest-dashboard-light.jpg",
+    srcDark: "/ordernest-dashboard-dark.jpg",
     width: 1512,
     height: 771,
     alt: "OrderNest dashboard showing a demo shop with made-up orders",

@@ -88,14 +88,20 @@ export default function Page() {
           </dl>
           <Points items={project.points} />
           <figure className="mt-6 max-w-4xl">
-            <img
-              src={project.image.src}
-              width={project.image.width}
-              height={project.image.height}
-              alt={project.image.alt}
-              loading="lazy"
-              className="h-auto w-full border border-line"
-            />
+            {[
+              { src: project.image.srcLight, show: "block dark:hidden" },
+              { src: project.image.srcDark, show: "hidden dark:block" },
+            ].map(({ src, show }) => (
+              <img
+                key={src}
+                src={src}
+                width={project.image.width}
+                height={project.image.height}
+                alt={project.image.alt}
+                loading="lazy"
+                className={`h-auto w-full border border-line ${show}`}
+              />
+            ))}
             <figcaption className="mt-2 text-sm text-muted">{project.image.caption}</figcaption>
           </figure>
           <p className="mt-4 flex flex-wrap gap-5">
@@ -186,9 +192,10 @@ export default function Page() {
                 {cert.image && (
                   <a href={cert.image} target="_blank" rel="noopener noreferrer" className="border-b border-line">
                     <img
-                      src={cert.image}
+                      src={cert.image.replace("/certificates/", "/certificates/thumbs/")}
                       alt={`${cert.name} certificate`}
-                      loading="lazy"
+                      fetchPriority="low"
+                      decoding="async"
                       className="aspect-[3/2] w-full bg-white object-contain"
                     />
                   </a>
